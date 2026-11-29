@@ -1,6 +1,5 @@
-# Security notes
+# Security notes  
 
-**No secrets.** The source contains no API keys, tokens, passwords, certificates or hidden endpoints.
 **No telemetry.** Nothing about you is sent anywhere. The self-check report only goes to your clipboard when you press Copy.
 
 ## Network (HTTPS only)
