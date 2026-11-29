@@ -1,3 +1,4 @@
+<img width="800" height="513" alt="Enregistrementdelcran2026-11-29203353-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/8849e83c-0b9a-47a1-8a5c-3c578f092d7a" />
 # CustomWin
 Lightweight, open-source, Windows-only customization suite. C# .NET 8 WPF, Win32, zero external packages.
 - Home: live CPU/RAM/disk, Smart advisor (local health check with one-click safe fixes), quick actions.
