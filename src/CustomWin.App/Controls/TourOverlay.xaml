@@ -1,0 +1,117 @@
+<UserControl x:Class="CustomWin.App.Controls.TourOverlay"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:l="clr-namespace:CustomWin.App.Markup"
+             xmlns:ctl="clr-namespace:CustomWin.App.Controls">
+  <Grid Background="#B30B0F0C">
+    <Border x:Name="CardBox" Width="700" MaxWidth="780" Background="White" CornerRadius="28" Padding="36,28"
+            HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Border.Effect><DropShadowEffect BlurRadius="40" ShadowDepth="8" Opacity="0.35" Color="Black"/></Border.Effect>
+      <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+        <Grid Margin="0,0,0,18">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Ellipse x:Name="Dot0" Width="10" Height="10" Margin="0,0,8,0"/>
+            <Ellipse x:Name="Dot1" Width="10" Height="10" Margin="0,0,8,0"/>
+            <Ellipse x:Name="Dot2" Width="10" Height="10"/>
+          </StackPanel>
+          <Button Style="{StaticResource GhostButton}" Content="{l:Loc tour.skip}" Click="OnSkip"
+                  HorizontalAlignment="Right" Padding="18,6" FontSize="13"/>
+        </Grid>
+
+        <Grid Grid.Row="1" MinHeight="290">
+          <!-- 1: language -->
+          <StackPanel x:Name="Step0">
+            <ctl:LogoMark Width="64" Height="64" HorizontalAlignment="Left" Margin="0,0,0,14"/>
+            <TextBlock Text="{l:Loc tour.s0.t}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+            <TextBlock Text="{l:Loc tour.s0.d}" FontSize="14" Foreground="{StaticResource Muted}" Margin="0,6,0,22" TextWrapping="Wrap"/>
+            <WrapPanel>
+              <RadioButton x:Name="LangEn" Style="{StaticResource LangCard}" GroupName="TourLang" Tag="en" Checked="OnLang">
+                <StackPanel>
+                  <TextBlock Text="English" FontSize="17" FontWeight="SemiBold"/>
+                  <TextBlock Text="Left to right" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton x:Name="LangAr" Style="{StaticResource LangCard}" GroupName="TourLang" Tag="ar" Checked="OnLang">
+                <StackPanel>
+                  <TextBlock Text="العربية" FontSize="17" FontWeight="SemiBold"/>
+                  <TextBlock Text="من اليمين إلى اليسار" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                </StackPanel>
+              </RadioButton>
+            </WrapPanel>
+          </StackPanel>
+
+          <!-- 2: quick settings -->
+          <StackPanel x:Name="Step1" Visibility="Collapsed">
+            <TextBlock Text="{l:Loc tour.s1.t}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+            <TextBlock Text="{l:Loc tour.s1.d}" FontSize="14" Foreground="{StaticResource Muted}" Margin="0,6,0,22" TextWrapping="Wrap"/>
+            <Border Background="#F4F7F5" CornerRadius="16" Padding="20,14">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <TextBlock Text="{l:Loc set.close.static}" FontSize="14.5" FontWeight="SemiBold" Foreground="{StaticResource Ink}"
+                           VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0"/>
+                <ToggleButton x:Name="CloseToggle" Grid.Column="1" Style="{StaticResource SwitchToggle}"
+                              Checked="OnToggle" Unchecked="OnToggle" VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <TextBlock Text="{l:Loc tour.s1.note}" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="2,12,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+
+          <!-- 3: where is what -->
+          <StackPanel x:Name="Step2" Visibility="Collapsed">
+            <TextBlock Text="{l:Loc tour.s2.t}" FontSize="28" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+            <TextBlock Text="{l:Loc tour.s2.d}" FontSize="14" Foreground="{StaticResource Muted}" Margin="0,6,0,18" TextWrapping="Wrap"/>
+          <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Width="42" Height="42" CornerRadius="13" Background="#E7F9EE" Margin="0,0,14,0">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE80F;" Foreground="{StaticResource GreenDark}"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{l:Loc nav.home}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+              <TextBlock Text="{l:Loc tour.home}" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Grid>
+          <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Width="42" Height="42" CornerRadius="13" Background="#E7F9EE" Margin="0,0,14,0">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xEB9F;" Foreground="{StaticResource GreenDark}"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{l:Loc nav.bg}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+              <TextBlock Text="{l:Loc tour.bg}" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Grid>
+          <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Width="42" Height="42" CornerRadius="13" Background="#E7F9EE" Margin="0,0,14,0">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE9E9;" Foreground="{StaticResource GreenDark}"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{l:Loc nav.tweaks}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+              <TextBlock Text="{l:Loc tour.tweaks}" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Grid>
+          <Grid Margin="0,0,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Width="42" Height="42" CornerRadius="13" Background="#E7F9EE" Margin="0,0,14,0">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" Foreground="{StaticResource GreenDark}"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+              <TextBlock Text="{l:Loc nav.settings}" FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource Ink}"/>
+              <TextBlock Text="{l:Loc tour.settings}" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Grid>
+            <TextBlock Text="{l:Loc tour.tip}" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource GreenDark}"
+                       Margin="2,4,0,0" TextWrapping="Wrap"/>
+          </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+          <Button x:Name="BackBtn" Style="{StaticResource GhostButton}" Content="{l:Loc tour.back}" Click="OnBack" Margin="0,0,10,0"/>
+          <Button x:Name="NextBtn" Style="{StaticResource PrimaryButton}" Click="OnNext"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>CustomWin</AssemblyName>
+    <RootNamespace>CustomWin</RootNamespace>
+    <StartupObject>CustomWin.App.Program</StartupObject>
+    <ApplicationIcon>Assets\CustomWin.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>CustomWin</Product>
+    <Description>Lightweight Windows customization and optimization suite</Description>
+  </PropertyGroup>
+
+  <!-- All code under src\** (Core, Native, Services, UI.Animations, App, Engine) compiles into ONE exe. -->
+  <ItemGroup>
+    <Compile Remove="**\bin\**;**\obj\**" />
+    <Page Remove="src\CustomWin.App\App.xaml" />
+    <ApplicationDefinition Include="src\CustomWin.App\App.xaml" />
+    <Resource Include="Assets\CustomWin.ico" />
+  </ItemGroup>
+
+  <!-- Lean release publish: dotnet publish -c Release -r win-x64 -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+</Project>

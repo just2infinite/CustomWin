@@ -1,0 +1,107 @@
+<UserControl x:Class="CustomWin.App.Views.LibraryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:anim="clr-namespace:CustomWin.UI.Animations"
+             xmlns:l="clr-namespace:CustomWin.App.Markup">
+  <Grid Margin="44,60,32,0" AllowDrop="True" Drop="OnDrop" Background="Transparent">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <Grid Grid.Row="0" Margin="0,0,12,14">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <StackPanel>
+        <TextBlock Text="{l:Loc lib.title}" FontSize="34" FontWeight="Bold" Foreground="{StaticResource Ink}"/>
+        <TextBlock Text="{l:Loc lib.sub}" FontSize="14" Foreground="{StaticResource Muted}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Border Grid.Column="1" Background="White" CornerRadius="14" BorderBrush="#DDE5E0" BorderThickness="1"
+              Padding="14,0" Height="42" VerticalAlignment="Top" Margin="24,6,0,0">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Style="{StaticResource Icon}" Text="&#xE721;" FontSize="15" Foreground="{StaticResource Muted}" Margin="0,0,10,0"/>
+          <Grid Width="210">
+            <TextBox x:Name="SearchBox" BorderThickness="0" Background="Transparent" FontSize="14"
+                     VerticalContentAlignment="Center" KeyDown="OnSearchKey" TextChanged="OnSearchChanged"/>
+            <TextBlock x:Name="SearchHint" Text="{l:Loc lib.search}" IsHitTestVisible="False"
+                       VerticalAlignment="Center" FontSize="14" Foreground="{StaticResource Muted}"/>
+          </Grid>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- Topics on the left, quality on the right -->
+    <Grid Grid.Row="1" Margin="0,0,12,0">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <WrapPanel x:Name="Chips">
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="" Content="{l:Loc cat.featured}" IsChecked="True" Checked="OnChip"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="nature" Content="{l:Loc cat.nature}" Checked="OnChip"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="space" Content="{l:Loc cat.space}" Checked="OnChip"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="abstract" Content="{l:Loc cat.abstract}" Checked="OnChip"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="minimal" Content="{l:Loc cat.minimal}" Checked="OnChip"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="city" Content="{l:Loc cat.city}" Checked="OnChip"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Cat" Tag="dark" Content="{l:Loc cat.dark}" Checked="OnChip"/>
+      </WrapPanel>
+      <WrapPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Top">
+        <RadioButton Style="{StaticResource Chip}" GroupName="Qual" Tag="1920" Content="HD" IsChecked="True" Checked="OnQuality"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Qual" Tag="2560" Content="2K" Checked="OnQuality"/>
+        <RadioButton Style="{StaticResource Chip}" GroupName="Qual" Tag="3840" Content="4K" Checked="OnQuality"/>
+      </WrapPanel>
+    </Grid>
+
+    <StackPanel Grid.Row="2" Margin="2,0,0,8">
+      <TextBlock x:Name="StatusText" FontSize="13.5" FontWeight="SemiBold" Foreground="{StaticResource GreenDark}"/>
+      <TextBlock x:Name="CountText" FontSize="12.5" Foreground="{StaticResource Muted}"/>
+    </StackPanel>
+
+    <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto">
+      <StackPanel>
+        <ItemsControl x:Name="WallGrid">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <Border x:Name="Card" Width="232" Height="136" Margin="0,0,14,14" CornerRadius="14" Background="#E3EAE5"
+                      anim:Hover.Lift="True">
+                <Border.Triggers>
+                  <EventTrigger RoutedEvent="FrameworkElement.Loaded">
+                    <BeginStoryboard><Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.3"/>
+                    </Storyboard></BeginStoryboard>
+                  </EventTrigger>
+                </Border.Triggers>
+                <Grid>
+                  <Border CornerRadius="14">
+                    <Border.Background>
+                      <ImageBrush ImageSource="{Binding Thumb}" Stretch="UniformToFill"/>
+                    </Border.Background>
+                  </Border>
+                  <Grid x:Name="Ov" Opacity="0">
+                    <Border CornerRadius="14">
+                      <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                          <GradientStop Color="#00000000" Offset="0.45"/><GradientStop Color="#C8000000" Offset="1"/>
+                        </LinearGradientBrush>
+                      </Border.Background>
+                    </Border>
+                    <TextBlock Text="{Binding Resolution}" Foreground="White" FontSize="12" FontWeight="SemiBold"
+                               HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12,0,0,14"/>
+                    <Button Style="{StaticResource PrimaryButton}" Content="{l:Loc lib.apply}" Padding="14,6" FontSize="12.5"
+                            HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,10" Click="OnApply"/>
+                  </Grid>
+                </Grid>
+              </Border>
+              <DataTemplate.Triggers>
+                <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
+                  <Setter TargetName="Ov" Property="Opacity" Value="1"/>
+                </Trigger>
+              </DataTemplate.Triggers>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Button x:Name="LoadMore" Style="{StaticResource PrimaryButton}" Content="{l:Loc lib.more}" Click="OnMore"
+                HorizontalAlignment="Center" Margin="0,8,0,30" Visibility="Collapsed"/>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>
