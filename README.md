@@ -11,4 +11,5 @@ See SECURITY.md.
 
 First run: the welcome screen appears once. After Start, a short tour offers language, two quick settings and a map of the app. Skip is always available (Settings > Show the welcome tour replays it).
 Downloads: direct official link -> official winget manifest link (real progress bar) -> winget -> the vendor's page. Errors are shown on the card.
-If you encounter any errors, report them in the comments.
+
+[-] If you encounter any errors, report them in the comments.
