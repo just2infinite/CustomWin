@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/78de57e9-bd5b-4371-898a-a05c9e7f58e1
-
 # CustomWin
 Lightweight, open-source, Windows-only customization suite. C# .NET 8 WPF, Win32, zero external packages.
 - Home: live CPU/RAM/disk, Smart advisor (local health check with one-click safe fixes), quick actions.
