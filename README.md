@@ -12,5 +12,6 @@ See SECURITY.md.
 
 First run: the welcome screen appears once. After Start, a short tour offers language, two quick settings and a map of the app. Skip is always available (Settings > Show the welcome tour replays it).
 Downloads: direct official link -> official winget manifest link (real progress bar) -> winget -> the vendor's page. Errors are shown on the card.
+
 [-] If you encounter any errors, report them in the Issues.                                        <img width="800" height="513" alt="Enregistrementdelcran2026-11-
                                                                                                      29203353-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/8849e83c-0b9a-47a1-8a5c-3c578f092d7a" />
