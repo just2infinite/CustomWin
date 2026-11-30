@@ -1,5 +1,5 @@
-<img src="badge-release.svg" alt="Latest Release"></a>
-<img src="badge-downloads.svg" alt="Total Downloads"></a>
+<img src="https://shields.io" alt="Latest Release">
+<img src="https://shields.io" alt="Total Downloads">
 
 # CustomWin
 Lightweight, open-source, Windows-only customization suite. C# .NET 8 WPF, Win32, zero external packages.
