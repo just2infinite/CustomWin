@@ -1,5 +1,5 @@
-[![Latest Release](https://shields.io)](https://github.com)
-[![Total Downloads](https://shields.io)](https://github.com)
+[![Latest Release](https://shields.io)](https://github.com/just2infinite/CustomWin)
+[![Total Downloads](https://shields.io)](https://github.com/just2infinite/CustomWin)
 # CustomWin
 Lightweight, open-source, Windows-only customization suite. C# .NET 8 WPF, Win32, zero external packages.
 - Home: live CPU/RAM/disk, Smart advisor (local health check with one-click safe fixes), quick actions.
