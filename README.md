@@ -1,5 +1,5 @@
-<img src="Assets/badge-release.svg" alt="Latest Release"></a>
-<img src="Assets/badge-downloads.svg" alt="Total Downloads"></a>
+<img src="badge-release.svg" alt="Latest Release"></a>
+<img src="badge-downloads.svg" alt="Total Downloads"></a>
 
 # CustomWin
 Lightweight, open-source, Windows-only customization suite. C# .NET 8 WPF, Win32, zero external packages.
